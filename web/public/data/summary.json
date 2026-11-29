@@ -1,11 +1,11 @@
 {
-  "ledger_cutoff_date": "2026-11-27",
-  "items_total": 9237,
+  "ledger_cutoff_date": "2026-11-28",
+  "items_total": 9269,
   "items_open": 3631,
-  "items_cleared": 5606,
-  "open_amount_local": -15451348025.55,
-  "overdue_amount_local": -11829941870.97,
-  "items_overdue": 2776,
-  "fx_revaluation_local": -402563776.87,
+  "items_cleared": 5638,
+  "open_amount_local": -15357579489.66,
+  "overdue_amount_local": -11803146233.21,
+  "items_overdue": 2775,
+  "fx_revaluation_local": -399480676.11,
   "vendors_with_items": 40
 }

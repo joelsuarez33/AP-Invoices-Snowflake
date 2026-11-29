@@ -4,11 +4,11 @@
     "vendor_name": "PROVEEDOR 002 SA",
     "country": "AR",
     "payment_terms": "Z030",
-    "open_items": 1062,
-    "open_amount_local": -4249630164.74,
-    "overdue_amount_local": -3285006818.07,
-    "avg_days_overdue": 123.8,
-    "fx_revaluation_local": -112503804.69
+    "open_items": 1064,
+    "open_amount_local": -4230181495.51,
+    "overdue_amount_local": -3276171122.06,
+    "avg_days_overdue": 124.2,
+    "fx_revaluation_local": -111215374.65
   },
   {
     "lifnr": "2933",
@@ -16,10 +16,10 @@
     "country": "AR",
     "payment_terms": "Z015",
     "open_items": 442,
-    "open_amount_local": -1993428055.25,
-    "overdue_amount_local": -1563033150.55,
-    "avg_days_overdue": 120.8,
-    "fx_revaluation_local": -41713359.13
+    "open_amount_local": -1988906591.47,
+    "overdue_amount_local": -1602165407.92,
+    "avg_days_overdue": 121.6,
+    "fx_revaluation_local": -41314193.33
   },
   {
     "lifnr": "2306",
@@ -27,9 +27,9 @@
     "country": "AR",
     "payment_terms": "Z045",
     "open_items": 258,
-    "open_amount_local": -1053426354.46,
-    "overdue_amount_local": -759561492.09,
-    "avg_days_overdue": 117.0,
+    "open_amount_local": -1060386247.52,
+    "overdue_amount_local": -763983525.51,
+    "avg_days_overdue": 117.8,
     "fx_revaluation_local": -27472422.58
   },
   {
@@ -37,11 +37,11 @@
     "vendor_name": "PROVEEDOR 040 SA",
     "country": "BR",
     "payment_terms": "Z015",
-    "open_items": 236,
-    "open_amount_local": -1027806612.14,
-    "overdue_amount_local": -836916197.22,
-    "avg_days_overdue": 141.8,
-    "fx_revaluation_local": -35836173.77
+    "open_items": 235,
+    "open_amount_local": -1024838747.51,
+    "overdue_amount_local": -828816767.48,
+    "avg_days_overdue": 143.2,
+    "fx_revaluation_local": -35836166.94
   },
   {
     "lifnr": "6541",
@@ -49,21 +49,10 @@
     "country": "AR",
     "payment_terms": "Z015",
     "open_items": 113,
-    "open_amount_local": -487123550.39,
-    "overdue_amount_local": -382852322.79,
-    "avg_days_overdue": 118.0,
+    "open_amount_local": -484684550.2,
+    "overdue_amount_local": -379220759.23,
+    "avg_days_overdue": 118.5,
     "fx_revaluation_local": -16217270.38
-  },
-  {
-    "lifnr": "2114",
-    "vendor_name": "PROVEEDOR 011 SA",
-    "country": "IT",
-    "payment_terms": "Z030",
-    "open_items": 96,
-    "open_amount_local": -471206534.83,
-    "overdue_amount_local": -393838337.2,
-    "avg_days_overdue": 139.8,
-    "fx_revaluation_local": -13872460.76
   },
   {
     "lifnr": "7618",
@@ -72,20 +61,20 @@
     "payment_terms": "Z030",
     "open_items": 100,
     "open_amount_local": -468799238.29,
-    "overdue_amount_local": -369051497.16,
-    "avg_days_overdue": 151.1,
+    "overdue_amount_local": -374094196.41,
+    "avg_days_overdue": 152.1,
     "fx_revaluation_local": -9828896.3
   },
   {
-    "lifnr": "6048",
-    "vendor_name": "PROVEEDOR 027 SA",
-    "country": "AR",
+    "lifnr": "2114",
+    "vendor_name": "PROVEEDOR 011 SA",
+    "country": "IT",
     "payment_terms": "Z030",
-    "open_items": 71,
-    "open_amount_local": -418943821.38,
-    "overdue_amount_local": -322470380.04,
-    "avg_days_overdue": 134.1,
-    "fx_revaluation_local": -8226524.24
+    "open_items": 94,
+    "open_amount_local": -458960860.63,
+    "overdue_amount_local": -381118021.97,
+    "avg_days_overdue": 143.4,
+    "fx_revaluation_local": -13383014.19
   },
   {
     "lifnr": "2382",
@@ -93,20 +82,31 @@
     "country": "DE",
     "payment_terms": "Z030",
     "open_items": 104,
-    "open_amount_local": -412654961.91,
-    "overdue_amount_local": -269775739.7,
-    "avg_days_overdue": 121.9,
+    "open_amount_local": -409843955.57,
+    "overdue_amount_local": -265036698.41,
+    "avg_days_overdue": 122.3,
     "fx_revaluation_local": -7436191.8
+  },
+  {
+    "lifnr": "6048",
+    "vendor_name": "PROVEEDOR 027 SA",
+    "country": "AR",
+    "payment_terms": "Z030",
+    "open_items": 70,
+    "open_amount_local": -394987602.54,
+    "overdue_amount_local": -298514161.2,
+    "avg_days_overdue": 136.8,
+    "fx_revaluation_local": -8226524.24
   },
   {
     "lifnr": "6930",
     "vendor_name": "PROVEEDOR 004 SA",
     "country": "BR",
     "payment_terms": "Z045",
-    "open_items": 84,
-    "open_amount_local": -362767650.42,
+    "open_items": 85,
+    "open_amount_local": -364421357.72,
     "overdue_amount_local": -297710421.28,
-    "avg_days_overdue": 129.0,
+    "avg_days_overdue": 128.1,
     "fx_revaluation_local": -6904944.77
   },
   {
@@ -114,11 +114,11 @@
     "vendor_name": "PROVEEDOR 029 SA",
     "country": "IT",
     "payment_terms": "Z030",
-    "open_items": 76,
-    "open_amount_local": -361196214.6,
-    "overdue_amount_local": -294690030.01,
-    "avg_days_overdue": 125.3,
-    "fx_revaluation_local": -6128457.01
+    "open_items": 77,
+    "open_amount_local": -355006594.94,
+    "overdue_amount_local": -296005433.17,
+    "avg_days_overdue": 123.6,
+    "fx_revaluation_local": -6095103.24
   },
   {
     "lifnr": "1542",
@@ -126,10 +126,10 @@
     "country": "AR",
     "payment_terms": "Z015",
     "open_items": 76,
-    "open_amount_local": -360312449.71,
-    "overdue_amount_local": -189964727.13,
-    "avg_days_overdue": 108.4,
-    "fx_revaluation_local": -3615571.3
+    "open_amount_local": -349959150.22,
+    "overdue_amount_local": -207780520.5,
+    "avg_days_overdue": 108.6,
+    "fx_revaluation_local": -3615563.45
   },
   {
     "lifnr": "5495",
@@ -139,7 +139,7 @@
     "open_items": 58,
     "open_amount_local": -268979203.5,
     "overdue_amount_local": -202145569.9,
-    "avg_days_overdue": 142.4,
+    "avg_days_overdue": 143.4,
     "fx_revaluation_local": -7871848.43
   },
   {
@@ -148,21 +148,10 @@
     "country": "AR",
     "payment_terms": "Z045",
     "open_items": 59,
-    "open_amount_local": -264582637.37,
-    "overdue_amount_local": -171485317.34,
-    "avg_days_overdue": 124.6,
-    "fx_revaluation_local": -7873182.05
-  },
-  {
-    "lifnr": "1115",
-    "vendor_name": "PROVEEDOR 007 SA",
-    "country": "AR",
-    "payment_terms": "Z030",
-    "open_items": 44,
-    "open_amount_local": -262565206.43,
-    "overdue_amount_local": -207352571.53,
-    "avg_days_overdue": 126.8,
-    "fx_revaluation_local": -4287676.13
+    "open_amount_local": -263347544.02,
+    "overdue_amount_local": -165037757.27,
+    "avg_days_overdue": 123.6,
+    "fx_revaluation_local": -7873180.84
   },
   {
     "lifnr": "8468",
@@ -172,18 +161,29 @@
     "open_items": 58,
     "open_amount_local": -259277189.53,
     "overdue_amount_local": -174393426.71,
-    "avg_days_overdue": 105.7,
+    "avg_days_overdue": 106.7,
     "fx_revaluation_local": -5056215.24
+  },
+  {
+    "lifnr": "1115",
+    "vendor_name": "PROVEEDOR 007 SA",
+    "country": "AR",
+    "payment_terms": "Z030",
+    "open_items": 43,
+    "open_amount_local": -255113963.86,
+    "overdue_amount_local": -199901328.96,
+    "avg_days_overdue": 130.0,
+    "fx_revaluation_local": -4287676.13
   },
   {
     "lifnr": "4573",
     "vendor_name": "PROVEEDOR 021 SA",
     "country": "AR",
     "payment_terms": "Z030",
-    "open_items": 50,
-    "open_amount_local": -233950105.69,
+    "open_items": 51,
+    "open_amount_local": -226855066.28,
     "overdue_amount_local": -183472851.37,
-    "avg_days_overdue": 112.1,
+    "avg_days_overdue": 110.2,
     "fx_revaluation_local": -9279092.69
   },
   {
@@ -191,10 +191,10 @@
     "vendor_name": "PROVEEDOR 022 SA",
     "country": "AR",
     "payment_terms": "Z030",
-    "open_items": 41,
-    "open_amount_local": -217133521.42,
+    "open_items": 43,
+    "open_amount_local": -220923717.75,
     "overdue_amount_local": -155667133.62,
-    "avg_days_overdue": 134.7,
+    "avg_days_overdue": 127.9,
     "fx_revaluation_local": -5495933.05
   },
   {
@@ -202,76 +202,76 @@
     "vendor_name": "PROVEEDOR 020 SA",
     "country": "AR",
     "payment_terms": "Z030",
-    "open_items": 50,
-    "open_amount_local": -203349426.22,
-    "overdue_amount_local": -165158201.76,
-    "avg_days_overdue": 129.7,
+    "open_items": 51,
+    "open_amount_local": -205545610.3,
+    "overdue_amount_local": -166012682.86,
+    "avg_days_overdue": 127.6,
     "fx_revaluation_local": -6474577.0
-  },
-  {
-    "lifnr": "8452",
-    "vendor_name": "PROVEEDOR 037 SA",
-    "country": "AR",
-    "payment_terms": "Z060",
-    "open_items": 35,
-    "open_amount_local": -181874766.84,
-    "overdue_amount_local": -153460563.08,
-    "avg_days_overdue": 103.3,
-    "fx_revaluation_local": -6149433.68
-  },
-  {
-    "lifnr": "1646",
-    "vendor_name": "PROVEEDOR 009 SA",
-    "country": "AR",
-    "payment_terms": "Z030",
-    "open_items": 45,
-    "open_amount_local": -172501193.93,
-    "overdue_amount_local": -150246432.06,
-    "avg_days_overdue": 101.5,
-    "fx_revaluation_local": -4986589.88
   },
   {
     "lifnr": "5931",
     "vendor_name": "PROVEEDOR 026 SA",
     "country": "AR",
     "payment_terms": "Z060",
-    "open_items": 43,
-    "open_amount_local": -166179375.24,
+    "open_items": 44,
+    "open_amount_local": -170342750.01,
     "overdue_amount_local": -131246153.94,
-    "avg_days_overdue": 118.8,
-    "fx_revaluation_local": -6054791.1
+    "avg_days_overdue": 116.4,
+    "fx_revaluation_local": -6054787.78
   },
   {
     "lifnr": "2164",
     "vendor_name": "PROVEEDOR 012 SA",
     "country": "AR",
     "payment_terms": "Z030",
-    "open_items": 54,
-    "open_amount_local": -159743383.13,
-    "overdue_amount_local": -122430672.31,
-    "avg_days_overdue": 115.7,
+    "open_items": 52,
+    "open_amount_local": -168552169.97,
+    "overdue_amount_local": -131239459.15,
+    "avg_days_overdue": 120.8,
     "fx_revaluation_local": -6549173.28
+  },
+  {
+    "lifnr": "1646",
+    "vendor_name": "PROVEEDOR 009 SA",
+    "country": "AR",
+    "payment_terms": "Z030",
+    "open_items": 43,
+    "open_amount_local": -164057463.15,
+    "overdue_amount_local": -144696798.1,
+    "avg_days_overdue": 106.3,
+    "fx_revaluation_local": -4764595.72
+  },
+  {
+    "lifnr": "8452",
+    "vendor_name": "PROVEEDOR 037 SA",
+    "country": "AR",
+    "payment_terms": "Z060",
+    "open_items": 34,
+    "open_amount_local": -163122896.99,
+    "overdue_amount_local": -134708693.23,
+    "avg_days_overdue": 106.6,
+    "fx_revaluation_local": -6149433.68
   },
   {
     "lifnr": "7485",
     "vendor_name": "PROVEEDOR 035 SA",
     "country": "BR",
     "payment_terms": "Z045",
-    "open_items": 39,
-    "open_amount_local": -129085770.8,
+    "open_items": 40,
+    "open_amount_local": -133241797.72,
     "overdue_amount_local": -103155541.09,
-    "avg_days_overdue": 99.0,
-    "fx_revaluation_local": -4551555.88
+    "avg_days_overdue": 96.8,
+    "fx_revaluation_local": -4551550.65
   },
   {
-    "lifnr": "2965",
-    "vendor_name": "PROVEEDOR 018 SA",
+    "lifnr": "1086",
+    "vendor_name": "PROVEEDOR 006 SA",
     "country": "AR",
     "payment_terms": "Z030",
-    "open_items": 25,
-    "open_amount_local": -114395091.47,
-    "overdue_amount_local": -75268566.27,
-    "avg_days_overdue": 90.3,
-    "fx_revaluation_local": -5740830.95
+    "open_items": 20,
+    "open_amount_local": -116673432.47,
+    "overdue_amount_local": -63552940.78,
+    "avg_days_overdue": 112.1,
+    "fx_revaluation_local": -2254613.13
   }
 ]
