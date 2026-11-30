@@ -1,10 +1,5 @@
 [
   {
-    "as_of_date": "2026-08-30",
-    "open_items": 3540,
-    "open_amount_local": -14571664401.55
-  },
-  {
     "as_of_date": "2026-08-31",
     "open_items": 3533,
     "open_amount_local": -14480146450.64
@@ -301,157 +296,162 @@
   },
   {
     "as_of_date": "2026-10-29",
-    "open_items": 3550,
-    "open_amount_local": -14891689416.24
+    "open_items": 3551,
+    "open_amount_local": -14906753482.06
   },
   {
     "as_of_date": "2026-10-30",
-    "open_items": 3551,
-    "open_amount_local": -14906003226.12
+    "open_items": 3552,
+    "open_amount_local": -14921067291.94
   },
   {
     "as_of_date": "2026-10-31",
-    "open_items": 3557,
-    "open_amount_local": -14946065739.21
+    "open_items": 3558,
+    "open_amount_local": -14961129805.03
   },
   {
     "as_of_date": "2026-11-01",
-    "open_items": 3559,
-    "open_amount_local": -14929749326.17
+    "open_items": 3560,
+    "open_amount_local": -14944813391.99
   },
   {
     "as_of_date": "2026-11-02",
-    "open_items": 3559,
-    "open_amount_local": -14919925865.95
+    "open_items": 3560,
+    "open_amount_local": -14934989931.77
   },
   {
     "as_of_date": "2026-11-03",
-    "open_items": 3550,
-    "open_amount_local": -14902696917.84
+    "open_items": 3551,
+    "open_amount_local": -14917760983.66
   },
   {
     "as_of_date": "2026-11-04",
-    "open_items": 3548,
-    "open_amount_local": -14906048327.75
+    "open_items": 3549,
+    "open_amount_local": -14921112393.57
   },
   {
     "as_of_date": "2026-11-05",
-    "open_items": 3551,
-    "open_amount_local": -14991782314.0
+    "open_items": 3552,
+    "open_amount_local": -15006846379.82
   },
   {
     "as_of_date": "2026-11-06",
-    "open_items": 3546,
-    "open_amount_local": -14963772622.92
+    "open_items": 3547,
+    "open_amount_local": -14978836688.74
   },
   {
     "as_of_date": "2026-11-07",
-    "open_items": 3544,
-    "open_amount_local": -14987596183.57
+    "open_items": 3546,
+    "open_amount_local": -15004459610.63
   },
   {
     "as_of_date": "2026-11-08",
-    "open_items": 3547,
-    "open_amount_local": -14974652021.34
+    "open_items": 3549,
+    "open_amount_local": -14991515448.4
   },
   {
     "as_of_date": "2026-11-09",
-    "open_items": 3544,
-    "open_amount_local": -14946532915.41
+    "open_items": 3546,
+    "open_amount_local": -14963396342.47
   },
   {
     "as_of_date": "2026-11-10",
-    "open_items": 3545,
-    "open_amount_local": -15021741109.6
+    "open_items": 3547,
+    "open_amount_local": -15038604536.66
   },
   {
     "as_of_date": "2026-11-11",
-    "open_items": 3542,
-    "open_amount_local": -15055898044.08
+    "open_items": 3544,
+    "open_amount_local": -15072761471.14
   },
   {
     "as_of_date": "2026-11-12",
-    "open_items": 3535,
-    "open_amount_local": -15068473432.11
+    "open_items": 3537,
+    "open_amount_local": -15085336859.17
   },
   {
     "as_of_date": "2026-11-13",
-    "open_items": 3527,
-    "open_amount_local": -15059385433.94
+    "open_items": 3529,
+    "open_amount_local": -15076248861.0
   },
   {
     "as_of_date": "2026-11-14",
-    "open_items": 3529,
-    "open_amount_local": -15041985475.22
+    "open_items": 3531,
+    "open_amount_local": -15058848902.28
   },
   {
     "as_of_date": "2026-11-15",
-    "open_items": 3539,
-    "open_amount_local": -15059329517.64
+    "open_items": 3541,
+    "open_amount_local": -15076192944.7
   },
   {
     "as_of_date": "2026-11-16",
-    "open_items": 3531,
-    "open_amount_local": -15016102321.25
+    "open_items": 3533,
+    "open_amount_local": -15032965748.31
   },
   {
     "as_of_date": "2026-11-17",
-    "open_items": 3527,
-    "open_amount_local": -14975797617.49
+    "open_items": 3529,
+    "open_amount_local": -14992661044.55
   },
   {
     "as_of_date": "2026-11-18",
-    "open_items": 3516,
-    "open_amount_local": -14911717920.27
+    "open_items": 3518,
+    "open_amount_local": -14928581347.33
   },
   {
     "as_of_date": "2026-11-19",
-    "open_items": 3529,
-    "open_amount_local": -14956116281.39
+    "open_items": 3531,
+    "open_amount_local": -14972979708.45
   },
   {
     "as_of_date": "2026-11-20",
-    "open_items": 3521,
-    "open_amount_local": -14961677182.76
+    "open_items": 3523,
+    "open_amount_local": -14978540609.82
   },
   {
     "as_of_date": "2026-11-21",
-    "open_items": 3524,
-    "open_amount_local": -15001852377.66
+    "open_items": 3526,
+    "open_amount_local": -15018715804.72
   },
   {
     "as_of_date": "2026-11-22",
-    "open_items": 3513,
-    "open_amount_local": -14932411895.59
+    "open_items": 3515,
+    "open_amount_local": -14949275322.65
   },
   {
     "as_of_date": "2026-11-23",
-    "open_items": 3521,
-    "open_amount_local": -15067938498.12
+    "open_items": 3523,
+    "open_amount_local": -15084801925.18
   },
   {
     "as_of_date": "2026-11-24",
-    "open_items": 3527,
-    "open_amount_local": -15149907645.73
+    "open_items": 3529,
+    "open_amount_local": -15166771072.79
   },
   {
     "as_of_date": "2026-11-25",
-    "open_items": 3528,
-    "open_amount_local": -15109694851.11
+    "open_items": 3530,
+    "open_amount_local": -15126558278.17
   },
   {
     "as_of_date": "2026-11-26",
-    "open_items": 3528,
-    "open_amount_local": -15001942235.57
+    "open_items": 3530,
+    "open_amount_local": -15018805662.63
   },
   {
     "as_of_date": "2026-11-27",
-    "open_items": 3517,
-    "open_amount_local": -14985256665.61
+    "open_items": 3519,
+    "open_amount_local": -15002120092.67
   },
   {
     "as_of_date": "2026-11-28",
-    "open_items": 3520,
-    "open_amount_local": -14960437208.64
+    "open_items": 3522,
+    "open_amount_local": -14977300635.7
+  },
+  {
+    "as_of_date": "2026-11-29",
+    "open_items": 3506,
+    "open_amount_local": -14935922651.41
   }
 ]

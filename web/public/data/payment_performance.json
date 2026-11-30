@@ -73,10 +73,10 @@
   },
   {
     "clearing_year_month": "2026-11",
-    "cleared_items": 833,
-    "cleared_amount_local": -3469694259.7,
-    "avg_days_to_pay": 50.7,
-    "avg_days_vs_net_due": 21.0,
+    "cleared_items": 868,
+    "cleared_amount_local": -3608715105.16,
+    "avg_days_to_pay": 50.5,
+    "avg_days_vs_net_due": 20.8,
     "within_terms_pct": 2.4
   }
 ]

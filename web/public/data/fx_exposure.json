@@ -2,20 +2,20 @@
   {
     "currency": "USD",
     "open_items": 739,
-    "amount_document_currency": -2138449.54,
-    "amount_local_at_document_date": -3118130073.16,
-    "amount_local_at_cutoff": -3424200024.31,
-    "fx_revaluation_local": -306069951.15,
-    "avg_fx_drift_pct": 10.35,
+    "amount_document_currency": -2157607.71,
+    "amount_local_at_document_date": -3149652317.74,
+    "amount_local_at_cutoff": -3454877112.99,
+    "fx_revaluation_local": -305224795.25,
+    "avg_fx_drift_pct": 10.3,
     "fx_rate_at_cutoff": 1601.2536
   },
   {
     "currency": "EUR",
-    "open_items": 378,
-    "amount_document_currency": -975693.01,
-    "amount_local_at_document_date": -1621002684.47,
-    "amount_local_at_cutoff": -1714413409.43,
-    "fx_revaluation_local": -93410724.96,
+    "open_items": 376,
+    "amount_document_currency": -982364.44,
+    "amount_local_at_document_date": -1632868256.45,
+    "amount_local_at_cutoff": -1726135937.87,
+    "fx_revaluation_local": -93267681.42,
     "avg_fx_drift_pct": 5.65,
     "fx_rate_at_cutoff": 1757.1238
   }
