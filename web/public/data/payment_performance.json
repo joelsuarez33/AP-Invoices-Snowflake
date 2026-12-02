@@ -73,10 +73,18 @@
   },
   {
     "clearing_year_month": "2026-11",
-    "cleared_items": 868,
-    "cleared_amount_local": -3608715105.16,
-    "avg_days_to_pay": 50.5,
-    "avg_days_vs_net_due": 20.8,
-    "within_terms_pct": 2.4
+    "cleared_items": 902,
+    "cleared_amount_local": -3770833564.81,
+    "avg_days_to_pay": 50.7,
+    "avg_days_vs_net_due": 21.0,
+    "within_terms_pct": 2.3
+  },
+  {
+    "clearing_year_month": "2026-12",
+    "cleared_items": 27,
+    "cleared_amount_local": -133607369.06,
+    "avg_days_to_pay": 52.8,
+    "avg_days_vs_net_due": 23.0,
+    "within_terms_pct": 3.7
   }
 ]
