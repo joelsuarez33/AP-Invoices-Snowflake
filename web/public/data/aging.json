@@ -2,43 +2,43 @@
   {
     "aging_bucket": "No vencida",
     "aging_bucket_sort": 1,
-    "items": 841,
-    "amount_local": -3574773955.37,
-    "avg_days_overdue": -16.1
+    "items": 846,
+    "amount_local": -3611659473.72,
+    "avg_days_overdue": -16.0
   },
   {
     "aging_bucket": "Vence hoy",
     "aging_bucket_sort": 2,
-    "items": 26,
-    "amount_local": -108006317.89,
+    "items": 20,
+    "amount_local": -38672747.49,
     "avg_days_overdue": 0.0
   },
   {
     "aging_bucket": "1-30",
     "aging_bucket_sort": 3,
-    "items": 545,
-    "amount_local": -2422237056.87,
+    "items": 544,
+    "amount_local": -2451385807.51,
     "avg_days_overdue": 12.4
   },
   {
     "aging_bucket": "31-60",
     "aging_bucket_sort": 4,
     "items": 66,
-    "amount_local": -277524700.16,
-    "avg_days_overdue": 42.7
+    "amount_local": -292230692.57,
+    "avg_days_overdue": 42.3
   },
   {
     "aging_bucket": "61-90",
     "aging_bucket_sort": 5,
-    "items": 26,
-    "amount_local": -57117208.25,
-    "avg_days_overdue": 75.8
+    "items": 28,
+    "amount_local": -64639503.61,
+    "avg_days_overdue": 75.7
   },
   {
     "aging_bucket": "90+",
     "aging_bucket_sort": 6,
     "items": 2127,
     "amount_local": -8940467513.96,
-    "avg_days_overdue": 215.9
+    "avg_days_overdue": 216.9
   }
 ]
