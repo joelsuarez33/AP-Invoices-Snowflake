@@ -11,9 +11,12 @@ name: Pipeline diario (Dagster)
 
 on:
   schedule:
-    # 09:00 UTC = 06:00 en Buenos Aires (UTC-3 todo el ano). Todos los dias:
-    # las particiones son diarias.
-    - cron: '0 9 * * *'
+    # 09:00 UTC = 06:00 en Buenos Aires (UTC-3 todo el ano), lunes a viernes.
+    # Las particiones siguen siendo diarias: el lunes procesa viernes, sabado
+    # y domingo en una sola corrida (BackfillPolicy.single_run). Correr los 7
+    # dias encendia el warehouse 2 veces mas por semana sin ganar frescura que
+    # alguien mire el fin de semana.
+    - cron: '0 9 * * 1-5'
   workflow_dispatch:
     inputs:
       partition_start:
@@ -172,6 +175,18 @@ jobs:
             -c "$run_config" \
             --tags '{"dagster/asset_partition_range_start": "${{ steps.range.outputs.start }}", "dagster/asset_partition_range_end": "${{ steps.range.outputs.end }}"}'
 
+      - name: dbt docs generate (con el warehouse todavia encendido)
+        # El catalogo consulta el information schema. Generado aca, entra en la
+        # misma ventana de AUTO_SUSPEND que el job: antes lo generaba pages.yml
+        # en otro workflow y pagaba un encendido aparte (minimo 60 s) por 19 s
+        # de consultas. pages.yml ahora toma el resultado de artifacts.
+        working-directory: dbt_ap
+        run: dbt docs generate --target ci --static
+
+      - name: Exportar los datasets del tablero
+        # Tambien dentro de la misma ventana del warehouse.
+        run: python export_mart.py
+
       - name: Publicar estado, extractos y artefactos de dbt en artifacts
         # Este commit persiste el estado para la corrida siguiente, archiva los
         # extractos para futuros backfills y mantiene activo el repo (GitHub
@@ -195,10 +210,13 @@ jobs:
           install -D -m 644 landing/_state.json "$WORKTREE/state/_state.json"
           mkdir -p "$WORKTREE/extracts"
           cp landing/FBL1N_*.xlsx "$WORKTREE/extracts/"
-          # dagster-dbt escribe cada invocacion en su propio subdirectorio de target/.
-          results=$(ls -t $(find dbt_ap/target -name run_results.json) | head -1)
+          # dagster-dbt escribe cada invocacion del build en su propio
+          # subdirectorio de target/; en target/ queda el de docs generate.
+          results=$(ls -t $(find dbt_ap/target -mindepth 2 -name run_results.json) | head -1)
           install -D -m 644 "$results" "$WORKTREE/dbt/run_results.json"
           install -D -m 644 "$(dirname "$results")/manifest.json" "$WORKTREE/dbt/manifest.json"
+          # Lo que publica pages.yml en /dbt/, ya con el catalogo de esta corrida.
+          install -D -m 644 dbt_ap/target/static_index.html "$WORKTREE/dbt/static_index.html"
 
           cd "$WORKTREE"
           git add -A
@@ -212,9 +230,6 @@ jobs:
             echo "::error::Fallo el push a artifacts. El estado no quedo persistido."
             exit 1
           fi
-
-      - name: Exportar los datasets del tablero
-        run: python export_mart.py
 
       - name: Publicar datasets y cotizaciones en main
         run: |
