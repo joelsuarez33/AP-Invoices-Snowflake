@@ -1,0 +1,22 @@
+[
+  {
+    "currency": "USD",
+    "open_items": 724,
+    "amount_document_currency": -2092602.97,
+    "amount_local_at_document_date": -3056511334.49,
+    "amount_local_at_cutoff": -3385514366.93,
+    "fx_revaluation_local": -329003032.44,
+    "avg_fx_drift_pct": 11.36,
+    "fx_rate_at_cutoff": 1617.8484
+  },
+  {
+    "currency": "EUR",
+    "open_items": 376,
+    "amount_document_currency": -973623.19,
+    "amount_local_at_document_date": -1618790609.43,
+    "amount_local_at_cutoff": -1702814383.6,
+    "fx_revaluation_local": -84023774.17,
+    "avg_fx_drift_pct": 5.06,
+    "fx_rate_at_cutoff": 1748.946
+  }
+]

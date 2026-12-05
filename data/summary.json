@@ -1,0 +1,11 @@
+{
+  "ledger_cutoff_date": "2026-12-04",
+  "items_total": 9466,
+  "items_open": 3631,
+  "items_cleared": 5835,
+  "open_amount_local": -15341441325.71,
+  "overdue_amount_local": -11575490959.4,
+  "items_overdue": 2740,
+  "fx_revaluation_local": -413026806.61,
+  "vendors_with_items": 40
+}

@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-05T20:08:23+00:00",
+  "ledger_cutoff_date": "2026-12-04",
+  "datasets": {
+    "summary": 1,
+    "aging": 6,
+    "vendors": 25,
+    "fx_exposure": 2,
+    "payment_performance": 11,
+    "open_items_trend": 91
+  },
+  "local_currency": "ARS"
+}
