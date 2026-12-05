@@ -442,8 +442,9 @@ Las decisiones completas, con alternativas descartadas, estan en
 ## CI/CD
 
 **`dagster_daily.yml`** reemplaza al workflow de orquestacion anterior (no
-conviven dos orquestaciones que carguen lo mismo). Corre todos los dias a las
-09:00 UTC (06:00 en Buenos Aires) y a mano con un rango de particiones:
+conviven dos orquestaciones que carguen lo mismo). Corre de lunes a viernes a
+las 09:00 UTC (06:00 en Buenos Aires), y el lunes procesa el fin de semana en
+la misma corrida. Tambien se lanza a mano con un rango de particiones:
 
 1. Escribe la clave privada del secret a un archivo temporal con permisos 600;
    los pasos siguientes solo reciben la ruta. Al final se borra siempre.
@@ -451,18 +452,23 @@ conviven dos orquestaciones que carguen lo mismo). Corre todos los dias a las
    `artifacts`, e intenta completar las cotizaciones hasta ayer (ADR-016).
 3. `dbt parse` y `dagster job execute -j fbl1n_daily` sobre los dias pendientes
    (o sobre ayer, si no hay pendientes: es idempotente).
-4. Publica estado, extractos, `manifest.json` y `run_results.json` en
-   `artifacts`. Sin commit o sin push, el job termina en rojo: ese commit
-   tambien mantiene activo el repo (GitHub deshabilita los cron tras 60 dias).
-5. Exporta los datasets y los commitea en `main` con `[skip ci]`, junto con el
-   seed de cotizaciones.
+4. Con el warehouse todavia encendido, `dbt docs generate --static` y el
+   export de los datasets: todo el trabajo del dia entra en un solo encendido
+   (ADR-017).
+5. Publica estado, extractos, `manifest.json`, `run_results.json` y la
+   documentacion de dbt en `artifacts`. Sin commit o sin push, el job termina
+   en rojo: ese commit tambien mantiene activo el repo (GitHub deshabilita los
+   cron tras 60 dias).
+6. Commitea los datasets en `main` con `[skip ci]`, junto con el seed de
+   cotizaciones.
 
 **`ci.yml`** corre en cada pull request, sin conexion a Snowflake y sin
 secrets: gitleaks sobre la historia completa, `ruff`, `sqlfluff`, `dbt deps` y
 `dbt parse`, carga de las Definitions de Dagster y `pytest`.
 
 **`pages.yml`** corre despues de cada pipeline en verde y publica la rama
-`gh-pages`: el tablero en la raiz y `dbt docs generate --static` en `/dbt/`.
+`gh-pages`: el tablero en la raiz y, en `/dbt/`, la documentacion que el
+pipeline dejo en `artifacts`. No se conecta a Snowflake ni recibe secrets.
 
 Secrets del repositorio: `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER`,
 `SNOWFLAKE_ROLE`, `SNOWFLAKE_WAREHOUSE`, `SNOWFLAKE_DATABASE`,
@@ -507,6 +513,15 @@ Para vaciarlo, por ejemplo despues de cambiar ese alcance:
 python scripts/cleanup_test_failures.py           # inventario, no borra
 python scripts/cleanup_test_failures.py --drop    # DROP SCHEMA ... CASCADE
 ```
+
+Para ver cuanto warehouse usa el pipeline, sin ACCOUNTADMIN:
+
+```powershell
+python scripts/measure_warehouse.py   # encendidos y segundos facturables, ultimos 7 dias
+```
+
+La cifra en creditos, por warehouse, usuario y dia, esta en
+`sql/04_cost_audit.sql` (se corre como ACCOUNTADMIN).
 
 Un detalle de dbt que conviene no olvidar: en los data tests, la config de
 `dbt_project.yml` tiene precedencia sobre la del test, al reves que en los
