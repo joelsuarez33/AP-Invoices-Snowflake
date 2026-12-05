@@ -95,6 +95,7 @@ def _get(url: str, retries: int = 3) -> dict[str, Any] | None:
 def fetch_day(day: dt.date) -> dict[str, float] | None:
     """Pesos por unidad de cada moneda publicados para `day`, o None si no hay archivo."""
     errors: list[str] = []
+    not_published = False
     for template in SOURCES:
         try:
             payload = _get(template.format(date=day.isoformat()))
@@ -102,6 +103,7 @@ def fetch_day(day: dt.date) -> dict[str, float] | None:
             errors.append(str(exc))
             continue
         if payload is None:
+            not_published = True
             continue
         per_usd = payload["usd"]
         ars_per_usd = float(per_usd["ars"])
@@ -109,7 +111,10 @@ def fetch_day(day: dt.date) -> dict[str, float] | None:
             "USD": round(ars_per_usd, DECIMALS),
             "EUR": round(ars_per_usd / float(per_usd["eur"]), DECIMALS),
         }
-    if errors:
+    # Un 404 dice que esa fecha no se publico: el espejo tiene el mismo
+    # contenido, asi que su error (desde 2026-12 responde 403) no agrega nada.
+    # Solo es falla si ninguna fuente pudo confirmar si el dia existe.
+    if errors and not not_published:
         raise FxError("; ".join(errors))
     return None
 
