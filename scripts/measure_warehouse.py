@@ -47,6 +47,9 @@ from table({database}.information_schema.query_history_by_user(
 where warehouse_name is not null
   and execution_status = 'SUCCESS'
   and coalesce(query_tag, '') <> %(tag)s
+  -- El ALTER SESSION que pone el tag corre todavia sin tag: tambien es de
+  -- este script, y no tiene que contar como un encendido del pipeline.
+  and not startswith(lower(query_text), 'alter session set query_tag = ''' || %(tag)s)
 order by start_time
 """
 

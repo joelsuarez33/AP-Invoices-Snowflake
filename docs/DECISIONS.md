@@ -1,11 +1,12 @@
 # Registro de decisiones
 
-Dieciseis decisiones del pipeline, cada una con contexto, decision, alternativas
+Diecisiete decisiones del pipeline, cada una con contexto, decision, alternativas
 descartadas y consecuencias. Las ocho primeras son de diseno, las tres
 siguientes salen de fallas que detectaron los tests de dbt, la 012 reemplaza la
 serie de cotizaciones sintetica por la oficial del BCRA, de la 013 a la 015
 llegan con Dagster como orquestador, y la 016 cambia la fuente de las
-cotizaciones nuevas cuando el BCRA cerro su API a los scripts.
+cotizaciones nuevas cuando el BCRA cerro su API a los scripts. La 017 es una
+optimizacion de costo, medida antes y despues.
 
 Los numeros son de Snowflake al 2026-09-13, con el ledger al 2026-09-12: 67
 extractos diarios, 9.023 filas en RAW, 7.002 documentos.
@@ -28,6 +29,7 @@ extractos diarios, 9.023 filas en RAW, 7.002 documentos.
 | 014 | Idempotencia por particion: DELETE + COPY en una transaccion (reemplaza en parte a 008) |
 | 015 | Contrato del extracto versionado, validado antes de cargar, y clave completa del documento |
 | 016 | Cotizaciones nuevas desde currency-api; la serie del BCRA queda congelada (modifica a 012) |
+| 017 | Un solo encendido del warehouse por dia, de lunes a viernes |
 
 ---
 
@@ -826,3 +828,64 @@ sin cotizacion, el pipeline fallo todos los dias desde el 2026-11-01.
 - No hay re-expresiones: ninguna cotizacion ya usada cambia.
 - Si el BCRA vuelve a abrir la API, cambiar de fuente es otra decision, con su
   propio evento de re-expresion.
+
+---
+
+## ADR-017 — Un solo encendido del warehouse por dia, de lunes a viernes
+
+### Contexto
+
+Snowflake factura un warehouse desde que se enciende hasta que se apaga, con
+un minimo de 60 segundos por encendido. Se apaga `AUTO_SUSPEND` segundos (60)
+despues de la ultima consulta.
+
+`scripts/measure_warehouse.py` reconstruye los encendidos a partir del
+historial de consultas del usuario del pipeline. Con la semana del 2026-11-29
+al 2026-12-03 mostro dos encendidos por dia:
+
+| Encendido | Consultas | Trabajo | Facturado |
+|---|---|---|---|
+| Pipeline: carga, dbt build y export | ~305 | ~100 s | 154 a 167 s |
+| `dbt docs generate` en `pages.yml` | 7 | 19 s | 78 a 79 s |
+
+En total, unos 238 s facturados por dia, los 7 dias de la semana. El
+encendido de Pages era un tercio del costo diario para 19 segundos de trabajo.
+
+### Decision
+
+- `dbt docs generate --static` y `export_mart.py` corren en el workflow diario
+  justo despues del job de Dagster, antes de que el warehouse se apague. La
+  documentacion queda en `artifacts/dbt/static_index.html`.
+- `pages.yml` toma esa documentacion de `artifacts`: no se conecta a Snowflake
+  y deja de recibir la clave privada.
+- Cron `0 9 * * 1-5`. El lunes procesa viernes, sabado y domingo en una sola
+  corrida, con el `BackfillPolicy.single_run` que ya tenian los assets
+  (ADR-013). Las particiones siguen siendo diarias.
+
+### Alternativas descartadas
+
+- **`dbt docs generate --empty-catalog` en Pages.** No consulta Snowflake,
+  pero la documentacion pierde tipos de columna y estadisticas.
+- **Publicar la documentacion solo cuando cambian los modelos.** Necesita
+  detectar el cambio, y el catalogo de un dia viejo describe tablas que ya no
+  son las del tablero.
+- **Bajar `AUTO_SUSPEND` a menos de 60 s.** No ahorra nada: el minimo
+  facturado por encendido ya es 60 s.
+- **Correr el pipeline una vez por semana.** Siete particiones por corrida
+  funcionan, pero el tablero quedaria hasta 7 dias atrasado.
+
+### Consecuencias
+
+- Medido con una corrida manual el 2026-12-05 (particiones 03/12 y 04/12): un
+  solo encendido, 316 consultas y 180 s facturados, contra 2 encendidos y
+  unos 238 s por dia antes del cambio. Es un 24 % menos por corrida, y eso que
+  la corrida proceso dos dias e incluyo el catalogo y el export.
+- Por mes: de unas 30 corridas por ~238 s (unos 119 minutos, 2,0 creditos de
+  un XSMALL) a unas 22 por ~180 s (unos 66 minutos, 1,1 creditos): un 45 %
+  menos.
+- Pages ya no tiene secrets de Snowflake: un workflow menos con acceso a la
+  base.
+- El tablero no se actualiza los fines de semana; el lunes trae los tres dias.
+- Quedan para despues dos palancas medidas pero sin aplicar: los tests son el
+  81 % del tiempo de consultas de `dbt build`, y los seeds estaticos y
+  `dim_date` se reconstruyen todos los dias.
