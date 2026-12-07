@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="«lang»">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«title»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: evidencia tecnica para una entrevista, densa y verificable
+   IDEA tablero de sala de control: cada dia del pipeline es una luz en el panel
+   PICTURE calendario de 13 semanas, una celda por dia: scripts, Dagster, caida
+   COLOUR panel acero, tinta negra, blanco, rojo alarma para fallas y para lo que se ahorro
+   TYPE Inter Tight 800 para titulos y cifras + Inter
+   LAYOUT titulo y cifras, panel a todo el ancho, caso de optimizacion, capturas, tabla */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272b);--ink:light-dark(#0c0d0e,#eef1f3);--mute:light-dark(#4b545b,#a3acb3);--rule:light-dark(#b9c2c9,#3a4147);--red:#e8251a;--ok:light-dark(#0c0d0e,#eef1f3);--old:#7d8a94;--none:light-dark(#eef1f3,#1c2024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+.lede{font-size:17px;color:var(--mute)}
+.top{border-top:6px solid var(--ink)}
+.lang{float:right;font-size:14px;margin-left:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));margin:26px 0 0;border-top:1px solid var(--rule)}
+.figs div{padding:14px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.num{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;white-space:nowrap}
+.num.red{color:var(--red)}
+.lab{font-size:14px;color:var(--mute);margin-top:6px}
+.panel{background:var(--panel)}
+.cal{display:grid;grid-template-columns:2.4em repeat(var(--w),minmax(0,38px));justify-content:start;gap:5px;margin-top:18px}
+.cal .d{aspect-ratio:1;border-radius:3px;background:var(--none)}
+.cal .s{background:var(--old)}.cal .g{background:var(--ok)}.cal .f{background:var(--red)}.cal .x{background:transparent}
+.cal .t,.cal .m{font-size:13px;color:var(--mute);align-self:center;white-space:nowrap}
+.cal .m{grid-row:1}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.eras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.eras div{border-top:3px solid var(--c);padding-top:10px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+figcaption b{color:var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px;margin-top:22px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:7px 10px 7px 0;vertical-align:top}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;border:1px solid var(--rule);white-space:nowrap}
+.tag.g{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.o{background:var(--red);color:#fff;border-color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bar .track{display:flex;height:20px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.p{background:var(--red)}
+.bar i.o{background:var(--old)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0 4px}
+.steps div{border-top:3px solid var(--ink);padding-top:10px;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+code{font-size:.92em;overflow-wrap:anywhere}
+#days .bar{grid-template-columns:4.5em minmax(0,1fr) 10em}
+@media(max-width:760px){.grid2,.shots,.eras,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.hide-s{display:none}.cal{gap:2px}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.8em}}
+</style>
+</head>
+<body>
+<section class="band top">
+ <div class="wrap">
+  <a class="lang" href="«other_url»">«other_label»</a>
+  <h1>«h1»</h1>
+  <p class="lede">«lede»</p>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2>«cal_h»</h2>
+  <div class="cal" id="cal"></div>
+  <div class="key">
+   <span style="--c:var(--old)">«key_old»</span>
+   <span style="--c:var(--ok)">«key_dg»</span>
+   <span style="--c:var(--red)">«key_fail»</span>
+   <span style="--c:var(--none)">«key_none»</span>
+  </div>
+  <div class="eras">
+   <div style="--c:var(--old)">«era1»</div>
+   <div style="--c:var(--red)">«era2»</div>
+   <div style="--c:var(--ok)">«era3»</div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>«opt_h»</h2>
+  <p>«opt_p»</p>
+  <div class="steps">«opt_steps»</div>
+  <div class="grid2" style="margin-top:22px">
+   <div>
+    <h3>«opt_bars_h»</h3>
+    <div id="days"></div>
+    <div class="key"><span style="--c:var(--ink)">«opt_k_pipe»</span><span style="--c:var(--red)">«opt_k_pages»</span></div>
+    <p class="note" style="margin-top:10px">«opt_bars_note»</p>
+   </div>
+   <div>
+    <h3>«opt_tab_h»</h3>
+    <div class="scroll"><table>
+     <thead><tr><th></th><th class="r">«opt_before»</th><th class="r">«opt_after»</th><th class="r">«opt_delta»</th></tr></thead>
+     <tbody>«opt_rows»</tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">«opt_tab_note»</p>
+   </div>
+  </div>
+  <div class="grid2" style="margin-top:28px">
+   <figure>
+    <img src="img/11_optimized_steps.png" alt="«opt_fig_alt»">
+    <figcaption>«opt_fig»</figcaption>
+   </figure>
+   <div>
+    <h3>«next_h»</h3>
+    <p>«next_p»</p>
+    <div id="nodes"></div>
+    <p class="note">«next_note»</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap grid2">
+  <figure>
+   <img src="img/10_dagster_grafo.png" alt="«fig_dg_alt»">
+   <figcaption>«fig_dg»</figcaption>
+  </figure>
+  <figure>
+   <img src="img/09_dbt_lineage.png" alt="«fig_dbt_alt»">
+   <figcaption>«fig_dbt»</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>«shots_h»</h2>
+  <p>«shots_p»</p>
+  <div class="shots" id="shots"></div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2>«tab_h»</h2>
+  <p>«tab_p»</p>
+  <div class="filters" role="group" aria-label="«f_label»">
+   <button id="f-all" aria-pressed="true">«f_all»</button>
+   <button id="f-dagster" aria-pressed="false">Dagster</button>
+   <button id="f-scripts" aria-pressed="false">«f_scripts»</button>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>«th_date»</th><th>«th_stage»</th><th class="hide-s">«th_trigger»</th><th>«th_parts»</th><th class="r">«th_days»</th><th class="r">«th_dur»</th><th class="r">dbt</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<script>
+{
+const L = «js_text»;
+const R = "https://github.com/joelsuarez33/AP-Invoices-Snowflake/actions/runs/";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fails = ["2026-09-11","2026-09-13","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-01","2026-11-02","2026-11-03","2026-12-04"];
+const day = s => new Date(s + "T12:00:00");
+const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const mmss = s => Math.floor(s/60) + "m " + String(s%60).padStart(2,"0") + "s";
+const dm = s => { const m = L.months[+s.slice(5,7)-1], d = +s.slice(8); return L.md ? m + " " + d : d + " " + m; };
+
+function figures(rows){
+ const dg = rows.filter(r => r.wf === "dagster");
+ const v = dg.map(r => r.seg).sort((x,y)=>x-y), med = v[Math.floor(v.length/2)];
+ const back = dg.reduce((m,r) => (r.dias||0) > (m.dias||0) ? r : m, {});
+ const f = [
+  [rows.length, L.f_runs.replace("{a}", dm(rows[0].fecha)).replace("{b}", dm(rows.at(-1).fecha)), ""],
+  [rows.filter(r => r.err === 0).length + "/" + rows.length, L.f_clean, ""],
+  [back.dias + " " + L.days, L.f_back.replace("{t}", mmss(back.seg)), ""],
+  [mmss(med), L.f_med, ""],
+  ["-45 %", L.f_opt, "red"]
+ ];
+ document.getElementById("figs").innerHTML = f.map(([n,l,c]) => `<div><div class="num ${c}">${esc(n)}</div><div class="lab">${esc(l)}</div></div>`).join("");
+}
+
+function calendar(rows){
+ const ok = {}; rows.forEach(r => ok[r.fecha] = r.wf);
+ const start = day("2026-09-07"), end = day("2026-12-06");
+ const weeks = Math.round((end - start) / 864e5 / 7) + 1;
+ const el = document.getElementById("cal"); el.style.setProperty("--w", weeks);
+ let h = `<span class="t"></span>`, lastM = -1;
+ for (let w = 0; w < weeks; w++) {
+  const d = new Date(start); d.setDate(d.getDate() + w*7);
+  h += `<span class="m" style="grid-column:${w+2}">${d.getMonth() !== lastM ? esc(L.months[d.getMonth()]) : ""}</span>`; lastM = d.getMonth();
+ }
+ for (let r = 0; r < 7; r++) {
+  h += `<span class="t" style="grid-row:${r+2}">${esc(L.wd[r])}</span>`;
+  for (let w = 0; w < weeks; w++) {
+   const d = new Date(start); d.setDate(d.getDate() + w*7 + r);
+   const k = iso(d);
+   const c = d > end ? "x" : ok[k] === "dagster" ? "g" : ok[k] === "scripts" ? "s" : fails.includes(k) ? "f" : "";
+   h += `<span class="d ${c}" style="grid-row:${r+2};grid-column:${w+2}" title="${k}"></span>`;
+  }
+ }
+ el.innerHTML = h;
+}
+
+function table(rows, wf){
+ const sel = wf === "all" ? rows : rows.filter(r => r.wf === wf);
+ document.getElementById("rows").innerHTML = sel.slice().reverse().map(r => {
+  const p = r.desde ? (r.desde === r.hasta ? esc(r.desde) : esc(r.desde) + " " + L.to + " " + esc(r.hasta)) : "-";
+  const tag = r.wf === "dagster" ? `<span class="tag g">Dagster</span>` : `<span class="tag">${esc(L.scripts)}</span>`;
+  const ex = (r.fr ? ` <span class="tag">full refresh</span>` : "") + (r.opt ? ` <span class="tag o">${esc(L.optimized)}</span>` : "");
+  return `<tr><td style="white-space:nowrap"><a href="${R}${esc(r.id)}">${esc(r.fecha)}</a> <span class="note">${esc(r.hora)}</span></td><td>${tag}</td><td class="hide-s">${esc(L.ev[r.ev] || r.ev)}${ex}</td><td>${p}</td><td class="r">${esc(r.dias ?? "-")}</td><td class="r">${mmss(r.seg)}</td><td class="r">${r.pass != null ? esc(r.pass) + "/" + esc(r.total) : "-"}</td></tr>`;
+ }).join("");
+}
+
+const days = [["30/11",154,79],["02/12",157,78],["03/12",167,79],["05/12 *",180,0]];
+const dmax = 250;
+document.getElementById("days").innerHTML = days.map(([d,a,b]) => `<div class="bar"><span>${esc(d)}</span><span class="track"><i style="width:${a/dmax*100}%"></i><i class="p" style="width:${b/dmax*100}%"></i></span><span class="v">${a+b} s · ${b ? 2 : 1} ${esc(b ? L.resumes : L.resume)}</span></div>`).join("");
+const nodes = [[L.n_tests,302,true],[L.n_models,46],[L.n_seeds,15],[L.n_snap,8]];
+document.getElementById("nodes").innerHTML = nodes.map(([l,v,hl]) => `<div class="bar"><span>${esc(l)}</span><span class="track"><i class="${hl?"p":"o"}" style="width:${v/302*100}%"></i></span><span class="v">${v} s</span></div>`).join("");
+document.getElementById("shots").innerHTML = L.shots.map(([f,t,c]) => `<figure><a href="img/${f}.png"><img src="img/${f}.png" alt="${esc(t)}" loading="lazy"></a><figcaption><b>${esc(t)}:</b> ${esc(c)}</figcaption></figure>`).join("");
+
+fetch("runs.json").then(r => r.json()).then(rows => {
+ figures(rows); calendar(rows); table(rows, "all");
+ for (const wf of ["all","dagster","scripts"]) {
+  document.getElementById("f-" + wf).addEventListener("click", e => {
+   document.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget));
+   table(rows, wf);
+  });
+ }
+}).catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="7">${esc(L.err)}</td></tr>`; });
+}
+</script>
+</body>
+</html>

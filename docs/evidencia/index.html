@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline evidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: evidencia tecnica para una entrevista, densa y verificable
+   IDEA tablero de sala de control: cada dia del pipeline es una luz en el panel
+   PICTURE calendario de 13 semanas, una celda por dia: scripts, Dagster, caida
+   COLOUR panel acero, tinta negra, blanco, rojo alarma para fallas y para lo que se ahorro
+   TYPE Inter Tight 800 para titulos y cifras + Inter
+   LAYOUT titulo y cifras, panel a todo el ancho, caso de optimizacion, capturas, tabla */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272b);--ink:light-dark(#0c0d0e,#eef1f3);--mute:light-dark(#4b545b,#a3acb3);--rule:light-dark(#b9c2c9,#3a4147);--red:#e8251a;--ok:light-dark(#0c0d0e,#eef1f3);--old:#7d8a94;--none:light-dark(#eef1f3,#1c2024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+.lede{font-size:17px;color:var(--mute)}
+.top{border-top:6px solid var(--ink)}
+.lang{float:right;font-size:14px;margin-left:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));margin:26px 0 0;border-top:1px solid var(--rule)}
+.figs div{padding:14px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.num{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;white-space:nowrap}
+.num.red{color:var(--red)}
+.lab{font-size:14px;color:var(--mute);margin-top:6px}
+.panel{background:var(--panel)}
+.cal{display:grid;grid-template-columns:2.4em repeat(var(--w),minmax(0,38px));justify-content:start;gap:5px;margin-top:18px}
+.cal .d{aspect-ratio:1;border-radius:3px;background:var(--none)}
+.cal .s{background:var(--old)}.cal .g{background:var(--ok)}.cal .f{background:var(--red)}.cal .x{background:transparent}
+.cal .t,.cal .m{font-size:13px;color:var(--mute);align-self:center;white-space:nowrap}
+.cal .m{grid-row:1}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.eras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.eras div{border-top:3px solid var(--c);padding-top:10px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+figcaption b{color:var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px;margin-top:22px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:7px 10px 7px 0;vertical-align:top}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;border:1px solid var(--rule);white-space:nowrap}
+.tag.g{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.o{background:var(--red);color:#fff;border-color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bar .track{display:flex;height:20px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.p{background:var(--red)}
+.bar i.o{background:var(--old)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0 4px}
+.steps div{border-top:3px solid var(--ink);padding-top:10px;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+code{font-size:.92em;overflow-wrap:anywhere}
+#days .bar{grid-template-columns:4.5em minmax(0,1fr) 10em}
+@media(max-width:760px){.grid2,.shots,.eras,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.hide-s{display:none}.cal{gap:2px}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.8em}}
+</style>
+</head>
+<body>
+<section class="band top">
+ <div class="wrap">
+  <a class="lang" href="es.html">Español</a>
+  <h1>51 green runs, zero dbt errors in 12 weeks, and 45 % less warehouse time</h1>
+  <p class="lede">Incremental ELT pipeline for SAP vendor line items (FBL1N) on Snowflake + dbt, orchestrated first with scripts and then with Dagster. Everything on this page comes from the public GitHub Actions history of <a href="https://github.com/joelsuarez33/AP-Invoices-Snowflake">joelsuarez33/AP-Invoices-Snowflake</a>.</p>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2>One light per day: three stages, one outage and its fix</h2>
+  <div class="cal" id="cal"></div>
+  <div class="key">
+   <span style="--c:var(--old)">Succeeded, scripts (pipeline.yml)</span>
+   <span style="--c:var(--ok)">Succeeded, Dagster (dagster_daily.yml)</span>
+   <span style="--c:var(--red)">Failed</span>
+   <span style="--c:var(--none)">No run</span>
+  </div>
+  <div class="eras">
+   <div style="--c:var(--old)"><b>Sep 13 - Oct 7 · scripts.</b> A workflow running five scripts in sequence: generate, normalize, load, dbt, export. 20 successful runs.</div>
+   <div style="--c:var(--red)"><b>Oct 8 - Nov 3 · outage.</b> The Snowflake trial ended and the BCRA API started returning 403. The pipeline stopped before loading partial data.</div>
+   <div style="--c:var(--ok)"><b>Nov 3 - Dec 5 · Dagster.</b> A 27-day backfill in a single run brought the ledger up to date; after that, one run per day. On Dec 4 one day's FX rate was missing; the fix was validated by the optimized run on Dec 5.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Optimization case: one warehouse resume per day</h2>
+  <p>Snowflake bills every warehouse resume for at least 60 s, plus the 60 s of <code>AUTO_SUSPEND</code> after the last query. Measured, every day had two resumes: the daily run and the <code>dbt docs generate</code> in the Pages workflow, which did 19 s of work and paid for 78 s. Measured before, changed, measured after: <a href="https://github.com/joelsuarez33/AP-Invoices-Snowflake/blob/main/docs/DECISIONS.md">ADR-017</a>.</p>
+  <div class="steps"><div><b>1. Measure.</b> <code>scripts/measure_warehouse.py</code> rebuilds the resumes from <code>QUERY_HISTORY_BY_USER</code>, without ACCOUNTADMIN.</div><div><b>2. One resume.</b> dbt docs and the dashboard export run inside the daily job; Pages takes them from the <code>artifacts</code> branch and no longer connects to Snowflake.</div><div><b>3. Weekdays only.</b> Cron <code>0 9 * * 1-5</code>; Monday processes Friday, Saturday and Sunday in one run (<code>BackfillPolicy.single_run</code>).</div><div><b>4. Measure again.</b> Dec 5 run: 1 resume, 316 queries, 180 s billed, two partitions, 161/161 nodes passing.</div></div>
+  <div class="grid2" style="margin-top:22px">
+   <div>
+    <h3>Billed seconds per day</h3>
+    <div id="days"></div>
+    <div class="key"><span style="--c:var(--ink)">Daily run</span><span style="--c:var(--red)">Pages resume (dbt docs)</span></div>
+    <p class="note" style="margin-top:10px">* Manual run with the change: it processed two partitions (Dec 3 and Dec 4) and included docs and export, and still billed less than a normal day before.</p>
+   </div>
+   <div>
+    <h3>Before and after</h3>
+    <div class="scroll"><table>
+     <thead><tr><th></th><th class="r">Before</th><th class="r">After</th><th class="r">Change</th></tr></thead>
+     <tbody><tr><td>Resumes per run</td><td class=r>2</td><td class=r>1</td><td class=r>-1</td></tr><tr><td>Billed seconds per run</td><td class=r>~238</td><td class=r>180</td><td class=r>-24 %</td></tr><tr><td>Runs per month</td><td class=r>30</td><td class=r>22</td><td class=r>-8</td></tr><tr><td>Warehouse minutes per month</td><td class=r>~119</td><td class=r>~66</td><td class=r><b>-45 %</b></td></tr><tr><td>XSMALL credits per month</td><td class=r>2.0</td><td class=r>1.1</td><td class=r>-45 %</td></tr><tr><td>Workflows holding the Snowflake key</td><td class=r>2</td><td class=r>1</td><td class=r>-1</td></tr></tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">Before: <code>measure_warehouse.py</code> over Nov 30, Dec 2 and Dec 3. After: run <a href="https://github.com/joelsuarez33/AP-Invoices-Snowflake/actions/runs/47563324291">47563324291</a>. Per month = seconds per run &times; runs in the calendar; the exact credit figure comes from <code>sql/04_cost_audit.sql</code>.</p>
+   </div>
+  </div>
+  <div class="grid2" style="margin-top:28px">
+   <figure>
+    <img src="img/11_optimized_steps.png" alt="Steps of the optimized run in GitHub Actions">
+    <figcaption><b>The optimized run.</b> <code>dbt docs generate</code> and the export run right after the Dagster job, while the warehouse is still up.</figcaption>
+   </figure>
+   <div>
+    <h3>The next lever: tests</h3>
+    <p>In <code>dbt build</code> the 146 tests are 81 % of query time. Run only the critical ones daily (reconciliation against RAW, unique key, relationships) and the full suite weekly, and drop the static seeds and <code>dim_date</code> from the daily build.</p>
+    <div id="nodes"></div>
+    <p class="note">Sum of execution_time by node type in one run; with 8 threads the wall clock reads 67 s. Measured, not yet applied.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap grid2">
+  <figure>
+   <img src="img/10_dagster_grafo.png" alt="Dagster lineage graph from ingestion to fct_ap_open_items">
+   <figcaption><b>Dagster: assets, not tasks.</b> Ingestion is two daily-partitioned assets (<code>fbl1n_extract</code>, <code>raw_fbl1n_change_feed</code>); every dbt model is an asset and its tests are checks.</figcaption>
+  </figure>
+  <figure>
+   <img src="img/09_dbt_lineage.png" alt="dbt docs lineage graph">
+   <figcaption><b>dbt: staging, intermediate, marts.</b> Lineage published on GitHub Pages, from the RAW source to the dashboard exposure, with the four custom tests.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Screenshots of the runs</h2>
+  <p>Public GitHub Actions and dashboard pages, captured on 2026-12-05. Full logs of each run are visible with a GitHub session.</p>
+  <div class="shots" id="shots"></div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2>All 51 successful runs, one by one</h2>
+  <p>Each row links to its GitHub run. Partitions: the extract days the run processed. dbt: passing nodes over the <code>dbt build</code> total (models, seeds, snapshot and tests).</p>
+  <div class="filters" role="group" aria-label="Filter by stage">
+   <button id="f-all" aria-pressed="true">All</button>
+   <button id="f-dagster" aria-pressed="false">Dagster</button>
+   <button id="f-scripts" aria-pressed="false">Scripts</button>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>Date (AR)</th><th>Stage</th><th class="hide-s">Trigger</th><th>Partitions</th><th class="r">Days</th><th class="r">Duration</th><th class="r">dbt</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<script>
+{
+const L = {"md": true, "f_runs": "successful runs, {a} to {b}", "f_clean": "with dbt build error-free", "f_back": "processed in a single backfill ({t})", "f_med": "median duration with Dagster", "f_opt": "warehouse minutes per month, measured before and after", "days": "days", "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "wd": ["Mon", "", "Wed", "", "Fri", "", "Sun"], "to": "to", "scripts": "scripts", "optimized": "optimized", "ev": {"cron": "scheduled", "manual": "manual", "push": "push"}, "resume": "resume", "resumes": "resumes", "n_tests": "Tests (146)", "n_models": "Models (11)", "n_seeds": "Seeds (3)", "n_snap": "Snapshot (1)", "err": "Could not load runs.json.", "shots": [["01_runs_dagster", "The successful Dagster runs", "list filtered by success, with each run's duration (2 to 3 minutes)."], ["03_backfill_steps", "The 27-day backfill, step by step", "one manual full_refresh run caught up Oct 7 to Nov 2."], ["05_daily_steps", "A typical daily run", "the private key is written to a temp file and deleted at the end."], ["02_backfill_summary", "Backfill summary", "annotations: the FX-rate warning that does not stop the run."], ["06_old_pipeline_run", "The scripts stage", "generate, normalize, load, dbt and export in one job, in under 2 minutes."], ["07_pr_checks", "The Dagster migration PR", "CI with gitleaks, ruff, sqlfluff, dbt parse, dagster validate and pytest."], ["08_tablero", "The result: accounts payable dashboard", "static site on GitHub Pages; it never queries Snowflake."], ["04_daily_summary", "Summary of a daily run", "status, duration and annotations of the Dec 3 run."]]};
+const R = "https://github.com/joelsuarez33/AP-Invoices-Snowflake/actions/runs/";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fails = ["2026-09-11","2026-09-13","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-01","2026-11-02","2026-11-03","2026-12-04"];
+const day = s => new Date(s + "T12:00:00");
+const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const mmss = s => Math.floor(s/60) + "m " + String(s%60).padStart(2,"0") + "s";
+const dm = s => { const m = L.months[+s.slice(5,7)-1], d = +s.slice(8); return L.md ? m + " " + d : d + " " + m; };
+
+function figures(rows){
+ const dg = rows.filter(r => r.wf === "dagster");
+ const v = dg.map(r => r.seg).sort((x,y)=>x-y), med = v[Math.floor(v.length/2)];
+ const back = dg.reduce((m,r) => (r.dias||0) > (m.dias||0) ? r : m, {});
+ const f = [
+  [rows.length, L.f_runs.replace("{a}", dm(rows[0].fecha)).replace("{b}", dm(rows.at(-1).fecha)), ""],
+  [rows.filter(r => r.err === 0).length + "/" + rows.length, L.f_clean, ""],
+  [back.dias + " " + L.days, L.f_back.replace("{t}", mmss(back.seg)), ""],
+  [mmss(med), L.f_med, ""],
+  ["-45 %", L.f_opt, "red"]
+ ];
+ document.getElementById("figs").innerHTML = f.map(([n,l,c]) => `<div><div class="num ${c}">${esc(n)}</div><div class="lab">${esc(l)}</div></div>`).join("");
+}
+
+function calendar(rows){
+ const ok = {}; rows.forEach(r => ok[r.fecha] = r.wf);
+ const start = day("2026-09-07"), end = day("2026-12-06");
+ const weeks = Math.round((end - start) / 864e5 / 7) + 1;
+ const el = document.getElementById("cal"); el.style.setProperty("--w", weeks);
+ let h = `<span class="t"></span>`, lastM = -1;
+ for (let w = 0; w < weeks; w++) {
+  const d = new Date(start); d.setDate(d.getDate() + w*7);
+  h += `<span class="m" style="grid-column:${w+2}">${d.getMonth() !== lastM ? esc(L.months[d.getMonth()]) : ""}</span>`; lastM = d.getMonth();
+ }
+ for (let r = 0; r < 7; r++) {
+  h += `<span class="t" style="grid-row:${r+2}">${esc(L.wd[r])}</span>`;
+  for (let w = 0; w < weeks; w++) {
+   const d = new Date(start); d.setDate(d.getDate() + w*7 + r);
+   const k = iso(d);
+   const c = d > end ? "x" : ok[k] === "dagster" ? "g" : ok[k] === "scripts" ? "s" : fails.includes(k) ? "f" : "";
+   h += `<span class="d ${c}" style="grid-row:${r+2};grid-column:${w+2}" title="${k}"></span>`;
+  }
+ }
+ el.innerHTML = h;
+}
+
+function table(rows, wf){
+ const sel = wf === "all" ? rows : rows.filter(r => r.wf === wf);
+ document.getElementById("rows").innerHTML = sel.slice().reverse().map(r => {
+  const p = r.desde ? (r.desde === r.hasta ? esc(r.desde) : esc(r.desde) + " " + L.to + " " + esc(r.hasta)) : "-";
+  const tag = r.wf === "dagster" ? `<span class="tag g">Dagster</span>` : `<span class="tag">${esc(L.scripts)}</span>`;
+  const ex = (r.fr ? ` <span class="tag">full refresh</span>` : "") + (r.opt ? ` <span class="tag o">${esc(L.optimized)}</span>` : "");
+  return `<tr><td style="white-space:nowrap"><a href="${R}${esc(r.id)}">${esc(r.fecha)}</a> <span class="note">${esc(r.hora)}</span></td><td>${tag}</td><td class="hide-s">${esc(L.ev[r.ev] || r.ev)}${ex}</td><td>${p}</td><td class="r">${esc(r.dias ?? "-")}</td><td class="r">${mmss(r.seg)}</td><td class="r">${r.pass != null ? esc(r.pass) + "/" + esc(r.total) : "-"}</td></tr>`;
+ }).join("");
+}
+
+const days = [["30/11",154,79],["02/12",157,78],["03/12",167,79],["05/12 *",180,0]];
+const dmax = 250;
+document.getElementById("days").innerHTML = days.map(([d,a,b]) => `<div class="bar"><span>${esc(d)}</span><span class="track"><i style="width:${a/dmax*100}%"></i><i class="p" style="width:${b/dmax*100}%"></i></span><span class="v">${a+b} s · ${b ? 2 : 1} ${esc(b ? L.resumes : L.resume)}</span></div>`).join("");
+const nodes = [[L.n_tests,302,true],[L.n_models,46],[L.n_seeds,15],[L.n_snap,8]];
+document.getElementById("nodes").innerHTML = nodes.map(([l,v,hl]) => `<div class="bar"><span>${esc(l)}</span><span class="track"><i class="${hl?"p":"o"}" style="width:${v/302*100}%"></i></span><span class="v">${v} s</span></div>`).join("");
+document.getElementById("shots").innerHTML = L.shots.map(([f,t,c]) => `<figure><a href="img/${f}.png"><img src="img/${f}.png" alt="${esc(t)}" loading="lazy"></a><figcaption><b>${esc(t)}:</b> ${esc(c)}</figcaption></figure>`).join("");
+
+fetch("runs.json").then(r => r.json()).then(rows => {
+ figures(rows); calendar(rows); table(rows, "all");
+ for (const wf of ["all","dagster","scripts"]) {
+  document.getElementById("f-" + wf).addEventListener("click", e => {
+   document.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget));
+   table(rows, wf);
+  });
+ }
+}).catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="7">${esc(L.err)}</td></tr>`; });
+}
+</script>
+</body>
+</html>
